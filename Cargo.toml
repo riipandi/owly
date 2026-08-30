@@ -1,5 +1,5 @@
 [package]
-name = "eclaw"
+name = "owly"
 version = "0.0.26"
 license = "Apache-2.0"
 description = "Personal AI assistant powered by Elph"
@@ -12,7 +12,7 @@ edition.workspace = true
 publish = true
 
 [[bin]]
-name = "eclaw"
+name = "owly"
 path = "src/main.rs"
 
 [features]

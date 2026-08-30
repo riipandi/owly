@@ -21,7 +21,7 @@ pub async fn run(config: ServerConfig) -> Result<()> {
     let addr = config.socket_addr()?;
     let app = build();
 
-    tracing::info!(%addr, "eclaw server listening");
+    tracing::info!(%addr, "owly server listening");
 
     let listener = TcpListener::bind(addr).await?;
     serve(listener, app).with_graceful_shutdown(shutdown_signal()).await?;
@@ -49,7 +49,7 @@ async fn shutdown_signal() {
         () = terminate => {},
     }
 
-    tracing::info!("eclaw server shutting down");
+    tracing::info!("owly server shutting down");
 }
 
 pub fn run_blocking(config: ServerConfig) -> Result<()> {
@@ -78,7 +78,7 @@ mod tests {
 
         assert_eq!(response.status(), StatusCode::OK);
         let body = body_string(response).await;
-        assert!(body.contains("eclaw is running"));
+        assert!(body.contains("owly is running"));
     }
 
     #[tokio::test]
@@ -177,7 +177,7 @@ mod tests {
 
         assert_eq!(response.status(), StatusCode::OK);
         let body = body_string(response).await;
-        assert!(body.contains("eclaw UI"));
+        assert!(body.contains("owly UI"));
     }
 
     #[cfg(feature = "web")]
@@ -209,6 +209,6 @@ mod tests {
 
         assert_eq!(response.status(), StatusCode::OK);
         let body = body_string(response).await;
-        assert!(body.contains("eclaw UI"));
+        assert!(body.contains("owly UI"));
     }
 }

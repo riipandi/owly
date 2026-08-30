@@ -23,16 +23,16 @@ fn health_ready(port: u16) -> bool {
         .is_some_and(|response| response.contains("200"))
 }
 
-fn eclaw_cmd() -> Command {
-    Command::new(env!("CARGO_BIN_EXE_eclaw"))
+fn owly_cmd() -> Command {
+    Command::new(env!("CARGO_BIN_EXE_owly"))
 }
 
 fn with_isolated_home(mut cmd: Command) -> (Command, tempfile::TempDir) {
     let tmp = tempfile::tempdir().expect("tempdir");
     let home = tmp.path().join("home");
     let data = tmp.path().join("data");
-    cmd.env("ECLAW_HOME", &home);
-    cmd.env("ECLAW_DATA_DIR", &data);
+    cmd.env("OWLY_HOME", &home);
+    cmd.env("OWLY_DATA_DIR", &data);
     (cmd, tmp)
 }
 
@@ -43,11 +43,11 @@ fn default_run_starts_server() {
         listener.local_addr().expect("failed to read ephemeral port").port()
     };
 
-    let (mut cmd, _tmp) = with_isolated_home(eclaw_cmd());
+    let (mut cmd, _tmp) = with_isolated_home(owly_cmd());
     let mut child = cmd
         .args(["--port", &port.to_string()])
         .spawn()
-        .expect("failed to spawn eclaw");
+        .expect("failed to spawn owly");
 
     let started = Instant::now();
     let mut ready = false;
@@ -62,13 +62,13 @@ fn default_run_starts_server() {
     let _ = child.kill();
     let _ = child.wait();
 
-    assert!(ready, "timed out waiting for eclaw /api/health");
+    assert!(ready, "timed out waiting for owly /api/health");
 }
 
 #[test]
 fn doctor_exits_successfully() {
-    let (mut cmd, _tmp) = with_isolated_home(eclaw_cmd());
-    let output = cmd.arg("doctor").output().expect("failed to run eclaw doctor");
+    let (mut cmd, _tmp) = with_isolated_home(owly_cmd());
+    let output = cmd.arg("doctor").output().expect("failed to run owly doctor");
     assert!(output.status.success());
     let stdout = String::from_utf8_lossy(&output.stdout);
     assert!(stdout.contains("not yet implemented"));
@@ -76,10 +76,10 @@ fn doctor_exits_successfully() {
 
 #[test]
 fn unknown_subcommand_fails() {
-    let (mut cmd, _tmp) = with_isolated_home(eclaw_cmd());
+    let (mut cmd, _tmp) = with_isolated_home(owly_cmd());
     let output = cmd
         .arg("not-a-command")
         .output()
-        .expect("failed to run eclaw not-a-command");
+        .expect("failed to run owly not-a-command");
     assert!(!output.status.success());
 }

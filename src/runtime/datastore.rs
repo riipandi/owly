@@ -23,7 +23,7 @@ pub async fn ensure(paths: &Paths) -> Result<()> {
         },
     ];
 
-    let progress = InitProgress::new(DATASTORE_STEPS).with_quiet_env("ECLAW_QUIET");
+    let progress = InitProgress::new(DATASTORE_STEPS).with_quiet_env("OWLY_QUIET");
     progress.advance("Initializing databases");
     ensure_databases_once(&specs).await?;
     progress.finish();

@@ -10,7 +10,7 @@ pub async fn root() -> (StatusCode, Json<RootResponse>) {
     (
         StatusCode::OK,
         Json(RootResponse {
-            message: "eclaw is running",
+            message: "owly is running",
         }),
     )
 }

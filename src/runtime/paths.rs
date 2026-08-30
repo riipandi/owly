@@ -5,14 +5,14 @@ pub use elph_core::utils::path::AppPaths;
 use elph_core::utils::path::PathResolver;
 
 pub const RESOLVER: PathResolver = PathResolver {
-    home_env: "ECLAW_HOME",
-    data_env: "ECLAW_DATA_DIR",
-    project_env: "ECLAW_PROJECT_DIR",
-    config_dir_name: ".eclaw",
-    data_dir_name: "eclaw",
+    home_env: "OWLY_HOME",
+    data_env: "OWLY_DATA_DIR",
+    project_env: "OWLY_PROJECT_DIR",
+    config_dir_name: ".owly",
+    data_dir_name: "owly",
 };
 
-/// Eclaw config and data paths (`~/.eclaw`, `~/.local/share/eclaw`).
+/// Owly config and data paths (`~/.owly`, `~/.local/share/owly`).
 #[derive(Debug, Clone, PartialEq, Eq)]
 pub struct Paths {
     pub config_dir: PathBuf,

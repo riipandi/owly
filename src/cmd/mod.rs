@@ -11,7 +11,7 @@ pub use doctor::DoctorArgs;
 
 /// Personal AI assistant powered by Elph
 #[derive(Parser)]
-#[command(name = "eclaw", about, disable_version_flag = true)]
+#[command(name = "owly", about, disable_version_flag = true)]
 pub struct Cli {
     /// Print version information
     #[arg(short = 'V', long = "version", help = "Print version information")]
@@ -31,7 +31,7 @@ pub struct Cli {
 
 #[derive(Subcommand)]
 pub enum Commands {
-    /// Show the configuration Eclaw discovers for this machine
+    /// Show the configuration Owly discovers for this machine
     Doctor(DoctorArgs),
     /// Print version information
     Version,
@@ -39,23 +39,23 @@ pub enum Commands {
 
 fn init_home() -> Result<crate::runtime::Paths, ExitCode> {
     crate::runtime::ensure_home_blocking(env!("CARGO_PKG_VERSION")).map_err(|err| {
-        tracing::error!(error = %err, "failed to initialize eclaw home");
+        tracing::error!(error = %err, "failed to initialize owly home");
         crate::runtime::EXIT_ERROR
     })
 }
 
 fn init_datastore(paths: &crate::runtime::Paths) -> Result<(), ExitCode> {
     crate::runtime::ensure_datastore_blocking(paths).map_err(|err| {
-        tracing::error!(error = %err, "failed to initialize eclaw databases");
+        tracing::error!(error = %err, "failed to initialize owly databases");
         crate::runtime::EXIT_ERROR
     })
 }
 
 pub fn run(cli: &Cli) -> ExitCode {
     let agent_builder = AgentBuilder::new(env!("CARGO_PKG_VERSION"))
-        .env_prefix("ECLAW")
-        .app_name("eclaw")
-        .quiet_env("ECLAW_QUIET")
+        .env_prefix("OWLY")
+        .app_name("owly")
+        .quiet_env("OWLY_QUIET")
         .console_enabled(true);
 
     let _log_guard = match crate::runtime::Paths::resolve() {

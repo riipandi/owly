@@ -5,11 +5,11 @@ use elph_core::{BundledManifest, TrustStore, VersionFile};
 use super::paths::Paths;
 
 const INIT_STEPS: u64 = 3;
-const APP_ID: &str = "eclaw";
+const APP_ID: &str = "owly";
 
-/// Scaffold required directories and default files for a fresh Eclaw home.
+/// Scaffold required directories and default files for a fresh Owly home.
 pub async fn ensure(app_version: &str) -> Result<Paths> {
-    let progress = InitProgress::new(INIT_STEPS).with_quiet_env("ECLAW_QUIET");
+    let progress = InitProgress::new(INIT_STEPS).with_quiet_env("OWLY_QUIET");
     progress.advance("Resolving home directories");
     let paths = Paths::resolve()?;
     run_init_steps(&paths, app_version, &progress).await?;
@@ -20,7 +20,7 @@ pub async fn ensure(app_version: &str) -> Result<Paths> {
 /// Scaffold a specific home directory tree (useful in tests and custom setups).
 #[allow(dead_code)]
 pub async fn ensure_with_paths(paths: &Paths, app_version: &str) -> Result<()> {
-    let progress = InitProgress::new(INIT_STEPS).with_quiet_env("ECLAW_QUIET");
+    let progress = InitProgress::new(INIT_STEPS).with_quiet_env("OWLY_QUIET");
     run_init_steps(paths, app_version, &progress).await?;
     progress.finish();
     Ok(())
@@ -59,7 +59,7 @@ mod tests {
     use elph_core::utils::path::AppPaths;
 
     #[tokio::test]
-    async fn ensure_creates_eclaw_home() {
+    async fn ensure_creates_owly_home() {
         let tmp = tempfile::tempdir().expect("tempdir");
         let paths = Paths::from_dirs(tmp.path().join("config"), tmp.path().join("data"));
 
